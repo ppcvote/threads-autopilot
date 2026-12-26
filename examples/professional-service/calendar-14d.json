@@ -1,0 +1,196 @@
+{
+  "meta": {
+    "start": "2026-12-11",
+    "end": "2026-12-24",
+    "days": 14,
+    "density": "standard",
+    "density_label": "標準（每天 1 篇）",
+    "time_zone": "Asia/Taipei",
+    "times": [
+      "21:00"
+    ],
+    "times_source": "你的帳號資料：觀看不低於平常、而且至少 3 篇的時段",
+    "slot_count": 14,
+    "pillars": [
+      {
+        "name": "報稅提醒",
+        "count": 5
+      },
+      {
+        "name": "老闆日常",
+        "count": 5
+      },
+      {
+        "name": "常見錯誤",
+        "count": 4
+      }
+    ],
+    "weights_source": "照成效加權，相對觀看的上下限是 0.5 到 2",
+    "openings": [
+      "具體場景",
+      "反差",
+      "數字",
+      "提問"
+    ],
+    "openings_source": "照你帳號的成效，表現明顯較差的開頭不排"
+  },
+  "slots": [
+    {
+      "n": 1,
+      "date": "2026-12-11",
+      "weekday": "週五",
+      "time": "21:00",
+      "publish_at": "2026-12-11T21:00:00+08:00",
+      "pillar": "老闆日常",
+      "opening": "scene",
+      "opening_label": "具體場景",
+      "status": "todo",
+      "idea": "老闆年底才發現整年沒對過帳"
+    },
+    {
+      "n": 2,
+      "date": "2026-12-12",
+      "weekday": "週六",
+      "time": "21:00",
+      "publish_at": "2026-12-12T21:00:00+08:00",
+      "pillar": "報稅提醒",
+      "opening": "contrast",
+      "opening_label": "反差",
+      "status": "todo",
+      "idea": "下一期營業稅申報前要先做的事"
+    },
+    {
+      "n": 3,
+      "date": "2026-12-13",
+      "weekday": "週日",
+      "time": "21:00",
+      "publish_at": "2026-12-13T21:00:00+08:00",
+      "pillar": "老闆日常",
+      "opening": "number",
+      "opening_label": "數字",
+      "status": "todo",
+      "idea": "公司與私人帳戶分開的好處"
+    },
+    {
+      "n": 4,
+      "date": "2026-12-14",
+      "weekday": "週一",
+      "time": "21:00",
+      "publish_at": "2026-12-14T21:00:00+08:00",
+      "pillar": "常見錯誤",
+      "opening": "question",
+      "opening_label": "提問",
+      "status": "todo"
+    },
+    {
+      "n": 5,
+      "date": "2026-12-15",
+      "weekday": "週二",
+      "time": "21:00",
+      "publish_at": "2026-12-15T21:00:00+08:00",
+      "pillar": "報稅提醒",
+      "opening": "scene",
+      "opening_label": "具體場景",
+      "status": "todo"
+    },
+    {
+      "n": 6,
+      "date": "2026-12-16",
+      "weekday": "週三",
+      "time": "21:00",
+      "publish_at": "2026-12-16T21:00:00+08:00",
+      "pillar": "老闆日常",
+      "opening": "contrast",
+      "opening_label": "反差",
+      "status": "todo"
+    },
+    {
+      "n": 7,
+      "date": "2026-12-17",
+      "weekday": "週四",
+      "time": "21:00",
+      "publish_at": "2026-12-17T21:00:00+08:00",
+      "pillar": "常見錯誤",
+      "opening": "number",
+      "opening_label": "數字",
+      "status": "todo"
+    },
+    {
+      "n": 8,
+      "date": "2026-12-18",
+      "weekday": "週五",
+      "time": "21:00",
+      "publish_at": "2026-12-18T21:00:00+08:00",
+      "pillar": "報稅提醒",
+      "opening": "question",
+      "opening_label": "提問",
+      "status": "todo"
+    },
+    {
+      "n": 9,
+      "date": "2026-12-19",
+      "weekday": "週六",
+      "time": "21:00",
+      "publish_at": "2026-12-19T21:00:00+08:00",
+      "pillar": "老闆日常",
+      "opening": "scene",
+      "opening_label": "具體場景",
+      "status": "todo"
+    },
+    {
+      "n": 10,
+      "date": "2026-12-20",
+      "weekday": "週日",
+      "time": "21:00",
+      "publish_at": "2026-12-20T21:00:00+08:00",
+      "pillar": "常見錯誤",
+      "opening": "contrast",
+      "opening_label": "反差",
+      "status": "todo"
+    },
+    {
+      "n": 11,
+      "date": "2026-12-21",
+      "weekday": "週一",
+      "time": "21:00",
+      "publish_at": "2026-12-21T21:00:00+08:00",
+      "pillar": "報稅提醒",
+      "opening": "number",
+      "opening_label": "數字",
+      "status": "todo"
+    },
+    {
+      "n": 12,
+      "date": "2026-12-22",
+      "weekday": "週二",
+      "time": "21:00",
+      "publish_at": "2026-12-22T21:00:00+08:00",
+      "pillar": "老闆日常",
+      "opening": "question",
+      "opening_label": "提問",
+      "status": "todo"
+    },
+    {
+      "n": 13,
+      "date": "2026-12-23",
+      "weekday": "週三",
+      "time": "21:00",
+      "publish_at": "2026-12-23T21:00:00+08:00",
+      "pillar": "常見錯誤",
+      "opening": "scene",
+      "opening_label": "具體場景",
+      "status": "todo"
+    },
+    {
+      "n": 14,
+      "date": "2026-12-24",
+      "weekday": "週四",
+      "time": "21:00",
+      "publish_at": "2026-12-24T21:00:00+08:00",
+      "pillar": "報稅提醒",
+      "opening": "contrast",
+      "opening_label": "反差",
+      "status": "todo"
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+# secrets: never commit keys or env files
+.env
+.env.*
+*.key
+*.pem
+*key*.json
+mt_live_*
+mt_test_*
+
+# your private data stays on your machine
+voice/
+calendar/
+drafts/
+reports/
+private/
+
+# node
+node_modules/
+npm-debug.log*
+
+# os / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.tmp

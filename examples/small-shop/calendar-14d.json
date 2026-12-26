@@ -1,0 +1,108 @@
+{
+  "meta": {
+    "start": "2026-12-11",
+    "end": "2026-12-24",
+    "days": 14,
+    "density": "light",
+    "density_label": "輕量（每週 3 篇）",
+    "time_zone": "Asia/Taipei",
+    "times": [
+      "20:00"
+    ],
+    "times_source": "你的帳號資料：觀看不低於平常、而且至少 3 篇的時段",
+    "slot_count": 6,
+    "pillars": [
+      {
+        "name": "店裡日常",
+        "count": 3
+      },
+      {
+        "name": "沖煮知識",
+        "count": 2
+      },
+      {
+        "name": "豆子與新品",
+        "count": 1
+      }
+    ],
+    "weights_source": "照成效加權，相對觀看的上下限是 0.5 到 2",
+    "openings": [
+      "具體場景",
+      "反差",
+      "提問",
+      "數字"
+    ],
+    "openings_source": "照你帳號的成效，表現明顯較差的開頭不排"
+  },
+  "slots": [
+    {
+      "n": 1,
+      "date": "2026-12-12",
+      "weekday": "週六",
+      "time": "20:00",
+      "publish_at": "2026-12-12T20:00:00+08:00",
+      "pillar": "店裡日常",
+      "opening": "scene",
+      "opening_label": "具體場景",
+      "status": "todo",
+      "idea": "客人帶了有故事的杯子來"
+    },
+    {
+      "n": 2,
+      "date": "2026-12-15",
+      "weekday": "週二",
+      "time": "20:00",
+      "publish_at": "2026-12-15T20:00:00+08:00",
+      "pillar": "沖煮知識",
+      "opening": "contrast",
+      "opening_label": "反差",
+      "status": "todo",
+      "idea": "在家手沖太酸，先看水溫"
+    },
+    {
+      "n": 3,
+      "date": "2026-12-17",
+      "weekday": "週四",
+      "time": "20:00",
+      "publish_at": "2026-12-17T20:00:00+08:00",
+      "pillar": "店裡日常",
+      "opening": "question",
+      "opening_label": "提問",
+      "status": "todo",
+      "idea": "店裡的音樂要不要有歌詞"
+    },
+    {
+      "n": 4,
+      "date": "2026-12-19",
+      "weekday": "週六",
+      "time": "20:00",
+      "publish_at": "2026-12-19T20:00:00+08:00",
+      "pillar": "沖煮知識",
+      "opening": "number",
+      "opening_label": "數字",
+      "status": "todo"
+    },
+    {
+      "n": 5,
+      "date": "2026-12-22",
+      "weekday": "週二",
+      "time": "20:00",
+      "publish_at": "2026-12-22T20:00:00+08:00",
+      "pillar": "豆子與新品",
+      "opening": "scene",
+      "opening_label": "具體場景",
+      "status": "todo"
+    },
+    {
+      "n": 6,
+      "date": "2026-12-24",
+      "weekday": "週四",
+      "time": "20:00",
+      "publish_at": "2026-12-24T20:00:00+08:00",
+      "pillar": "店裡日常",
+      "opening": "contrast",
+      "opening_label": "反差",
+      "status": "todo"
+    }
+  ]
+}

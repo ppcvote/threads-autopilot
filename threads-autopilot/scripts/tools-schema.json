@@ -1,0 +1,866 @@
+{
+  "source": "https://mindthread.tw/api/mcp?toolset=full tools/list (no key)",
+  "server": {
+    "name": "mindthread",
+    "version": "1.22.4"
+  },
+  "tool_count": 50,
+  "tools": {
+    "get_me": {
+      "scope": null,
+      "read_only": true,
+      "required": [],
+      "properties": {}
+    },
+    "list_accounts": {
+      "scope": "read",
+      "read_only": true,
+      "required": [],
+      "properties": {}
+    },
+    "get_material": {
+      "scope": "read",
+      "read_only": true,
+      "required": [
+        "account_id"
+      ],
+      "properties": {
+        "account_id": {
+          "type": "string"
+        }
+      }
+    },
+    "build_material": {
+      "scope": "content:write",
+      "read_only": false,
+      "required": [
+        "account_id"
+      ],
+      "properties": {
+        "account_id": {
+          "type": "string"
+        },
+        "urls": {
+          "type": "array",
+          "items": "string"
+        },
+        "notes": {
+          "type": "string"
+        },
+        "dry": {
+          "type": "boolean"
+        }
+      }
+    },
+    "get_account_settings": {
+      "scope": "read",
+      "read_only": true,
+      "required": [
+        "account_id"
+      ],
+      "properties": {
+        "account_id": {
+          "type": "string"
+        }
+      }
+    },
+    "update_account_settings": {
+      "scope": "content:write",
+      "read_only": false,
+      "required": [
+        "account_id"
+      ],
+      "properties": {
+        "account_id": {
+          "type": "string"
+        },
+        "if_match": {
+          "type": "string"
+        },
+        "reason": {
+          "type": "string"
+        },
+        "dry_run": {
+          "type": "boolean"
+        },
+        "persona": {
+          "type": "string"
+        },
+        "schedule_times": {
+          "type": "string"
+        },
+        "random_schedule": {
+          "type": "boolean"
+        },
+        "random_per_day": {
+          "type": "integer"
+        },
+        "random_window": {
+          "type": "string"
+        },
+        "random_exclude": {
+          "type": "array",
+          "items": "string"
+        },
+        "review_before_publish": {
+          "type": "boolean"
+        },
+        "auto_reply_enabled": {
+          "type": "boolean"
+        },
+        "auto_thread": {
+          "type": "boolean"
+        },
+        "auto_link_to_comment": {
+          "type": "boolean"
+        },
+        "enabled": {
+          "type": "boolean"
+        },
+        "video_autopilot": {
+          "type": "boolean"
+        },
+        "content_rules": {
+          "type": "object"
+        }
+      }
+    },
+    "list_guardrail_changes": {
+      "scope": "read",
+      "read_only": true,
+      "required": [
+        "account_id"
+      ],
+      "properties": {
+        "account_id": {
+          "type": "string"
+        },
+        "limit": {
+          "type": "integer"
+        },
+        "before": {
+          "type": "string"
+        }
+      }
+    },
+    "list_account_settings": {
+      "scope": "read",
+      "read_only": true,
+      "required": [],
+      "properties": {
+        "limit": {
+          "type": "integer"
+        },
+        "cursor": {
+          "type": "string"
+        }
+      }
+    },
+    "preview_account_settings": {
+      "scope": "read",
+      "read_only": true,
+      "required": [],
+      "properties": {
+        "changes": {
+          "type": "array",
+          "maxItems": 100,
+          "items": "object"
+        },
+        "csv": {
+          "type": "string"
+        }
+      }
+    },
+    "apply_account_settings": {
+      "scope": "content:write",
+      "read_only": false,
+      "required": [
+        "idempotency_key"
+      ],
+      "properties": {
+        "changes": {
+          "type": "array",
+          "maxItems": 100,
+          "items": "object"
+        },
+        "csv": {
+          "type": "string"
+        },
+        "idempotency_key": {
+          "type": "string"
+        },
+        "confirm_sensitive": {
+          "type": "boolean"
+        },
+        "preview_id": {
+          "type": "string"
+        },
+        "reason": {
+          "type": "string"
+        }
+      }
+    },
+    "revert_account_settings_batch": {
+      "scope": "content:write",
+      "read_only": false,
+      "required": [
+        "batch_id"
+      ],
+      "properties": {
+        "batch_id": {
+          "type": "string"
+        }
+      }
+    },
+    "get_account_settings_batch": {
+      "scope": "read",
+      "read_only": true,
+      "required": [
+        "batch_id"
+      ],
+      "properties": {
+        "batch_id": {
+          "type": "string"
+        }
+      }
+    },
+    "generate_posts": {
+      "scope": "content:write",
+      "read_only": false,
+      "required": [
+        "topic"
+      ],
+      "properties": {
+        "topic": {
+          "type": "string"
+        },
+        "account_id": {
+          "type": "string"
+        },
+        "count": {
+          "type": "integer"
+        },
+        "formula": {
+          "type": "string"
+        },
+        "quality": {
+          "type": "string"
+        },
+        "context": {
+          "type": "string"
+        }
+      }
+    },
+    "publish": {
+      "scope": "content:schedule",
+      "read_only": false,
+      "required": [
+        "account_id"
+      ],
+      "properties": {
+        "account_id": {
+          "type": "string"
+        },
+        "text": {
+          "type": "string"
+        },
+        "media_urls": {
+          "type": "array",
+          "items": "string"
+        },
+        "video_url": {
+          "type": "string"
+        },
+        "publish_now": {
+          "type": "boolean"
+        },
+        "publish_at": {
+          "type": "string"
+        },
+        "idempotency_key": {
+          "type": "string"
+        }
+      }
+    },
+    "schedule_text": {
+      "scope": "content:schedule",
+      "read_only": false,
+      "required": [
+        "account_id",
+        "text"
+      ],
+      "properties": {
+        "account_id": {
+          "type": "string"
+        },
+        "text": {
+          "type": "string"
+        },
+        "publish_at": {
+          "type": "string"
+        },
+        "schedule_at": {
+          "type": "string"
+        },
+        "auto_optimize_time": {
+          "type": "boolean"
+        }
+      }
+    },
+    "list_schedules": {
+      "scope": "read",
+      "read_only": true,
+      "required": [],
+      "properties": {
+        "account_id": {
+          "type": "string"
+        }
+      }
+    },
+    "cancel_schedule": {
+      "scope": "content:schedule",
+      "read_only": false,
+      "required": [
+        "id"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        }
+      }
+    },
+    "list_library": {
+      "scope": "read",
+      "read_only": true,
+      "required": [
+        "account_id"
+      ],
+      "properties": {
+        "account_id": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string"
+        },
+        "limit": {
+          "type": "integer"
+        }
+      }
+    },
+    "add_library": {
+      "scope": "content:schedule",
+      "read_only": false,
+      "required": [
+        "account_id",
+        "items"
+      ],
+      "properties": {
+        "account_id": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string"
+        },
+        "items": {
+          "type": "array",
+          "items": "object"
+        }
+      }
+    },
+    "delete_library_item": {
+      "scope": "content:write",
+      "read_only": false,
+      "required": [
+        "id"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        }
+      }
+    },
+    "approve_library_item": {
+      "scope": "content:schedule",
+      "read_only": false,
+      "required": [
+        "id"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        }
+      }
+    },
+    "update_library_item": {
+      "scope": "content:write",
+      "read_only": false,
+      "required": [
+        "id"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string"
+        },
+        "text": {
+          "type": "string"
+        },
+        "position": {
+          "type": "string"
+        },
+        "order": {
+          "type": "integer"
+        }
+      }
+    },
+    "bulk_library": {
+      "scope": "content:write",
+      "read_only": false,
+      "required": [
+        "action",
+        "ids"
+      ],
+      "properties": {
+        "action": {
+          "type": "string"
+        },
+        "ids": {
+          "type": "array",
+          "items": "string"
+        }
+      }
+    },
+    "get_cloud_patrol": {
+      "scope": "read",
+      "read_only": true,
+      "required": [
+        "account_id"
+      ],
+      "properties": {
+        "account_id": {
+          "type": "string"
+        }
+      }
+    },
+    "set_cloud_patrol": {
+      "scope": "content:write",
+      "read_only": false,
+      "required": [
+        "account_id"
+      ],
+      "properties": {
+        "account_id": {
+          "type": "string"
+        },
+        "keywords": {
+          "type": "array",
+          "items": "string"
+        },
+        "persona": {
+          "type": "string"
+        },
+        "daily_cap": {
+          "type": "integer"
+        },
+        "enabled": {
+          "type": "boolean"
+        },
+        "review_before_reply": {
+          "type": "boolean"
+        },
+        "only_main_posts": {
+          "type": "boolean"
+        },
+        "mode": {
+          "type": "string",
+          "enum": [
+            "reply",
+            "discover"
+          ]
+        },
+        "reply_mode": {
+          "type": "string",
+          "enum": [
+            "ai",
+            "rotate",
+            "consume"
+          ]
+        },
+        "rotate_replies": {
+          "type": "array",
+          "items": "string"
+        },
+        "reply_max": {
+          "type": "integer",
+          "minimum": 20,
+          "maximum": 200
+        }
+      }
+    },
+    "import_cloud_patrol_replies": {
+      "scope": "content:write",
+      "read_only": false,
+      "required": [
+        "account_id",
+        "replies"
+      ],
+      "properties": {
+        "account_id": {
+          "type": "string"
+        },
+        "replies": {
+          "type": "array",
+          "items": "string"
+        },
+        "mode": {
+          "type": "string",
+          "enum": [
+            "replace",
+            "append"
+          ]
+        },
+        "dry_run": {
+          "type": "boolean"
+        }
+      }
+    },
+    "export_cloud_patrol_replies": {
+      "scope": "read",
+      "read_only": true,
+      "required": [
+        "account_id"
+      ],
+      "properties": {
+        "account_id": {
+          "type": "string"
+        }
+      }
+    },
+    "cloud_patrol_log": {
+      "scope": "read",
+      "read_only": true,
+      "required": [
+        "account_id"
+      ],
+      "properties": {
+        "account_id": {
+          "type": "string"
+        },
+        "days": {
+          "type": "integer"
+        }
+      }
+    },
+    "cloud_patrol_stats": {
+      "scope": "read",
+      "read_only": true,
+      "required": [
+        "account_id"
+      ],
+      "properties": {
+        "account_id": {
+          "type": "string"
+        },
+        "days": {
+          "type": "integer"
+        }
+      }
+    },
+    "list_pending_replies": {
+      "scope": "read",
+      "read_only": true,
+      "required": [
+        "account_id"
+      ],
+      "properties": {
+        "account_id": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string"
+        }
+      }
+    },
+    "approve_pending_reply": {
+      "scope": "patrol:reply_send",
+      "read_only": false,
+      "required": [
+        "id"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "reply": {
+          "type": "string"
+        }
+      }
+    },
+    "approve_pending_replies": {
+      "scope": "patrol:reply_send",
+      "read_only": false,
+      "required": [],
+      "properties": {
+        "ids": {
+          "type": "array",
+          "items": "string"
+        },
+        "account_id": {
+          "type": "string"
+        },
+        "all": {
+          "type": "boolean"
+        }
+      }
+    },
+    "reject_pending_reply": {
+      "scope": "content:write",
+      "read_only": false,
+      "required": [
+        "id"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "reason": {
+          "type": "string"
+        }
+      }
+    },
+    "browser_patrol_stats": {
+      "scope": "read",
+      "read_only": true,
+      "required": [],
+      "properties": {
+        "days": {
+          "type": "integer"
+        }
+      }
+    },
+    "list_events": {
+      "scope": "read",
+      "read_only": true,
+      "required": [],
+      "properties": {
+        "since": {
+          "type": "string"
+        },
+        "types": {
+          "type": "string"
+        },
+        "limit": {
+          "type": "integer"
+        }
+      }
+    },
+    "get_top_posts": {
+      "scope": "read",
+      "read_only": true,
+      "required": [
+        "account_id"
+      ],
+      "properties": {
+        "account_id": {
+          "type": "string"
+        },
+        "limit": {
+          "type": "integer"
+        },
+        "metric": {
+          "type": "string",
+          "enum": [
+            "engagement",
+            "views",
+            "likes",
+            "replies",
+            "reposts",
+            "quotes"
+          ]
+        },
+        "days": {
+          "type": "integer"
+        }
+      }
+    },
+    "save_brand_doc": {
+      "scope": "content:write",
+      "read_only": false,
+      "required": [
+        "doc_id",
+        "content"
+      ],
+      "properties": {
+        "doc_id": {
+          "type": "string"
+        },
+        "content": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "language": {
+          "type": "string"
+        },
+        "account_id": {
+          "type": "string"
+        },
+        "base_version": {
+          "type": "integer"
+        }
+      }
+    },
+    "get_brand_doc": {
+      "scope": "read",
+      "read_only": true,
+      "required": [],
+      "properties": {
+        "doc_id": {
+          "type": "string"
+        },
+        "version": {
+          "type": "integer"
+        }
+      }
+    },
+    "analytics_insights": {
+      "scope": "read",
+      "read_only": true,
+      "required": [
+        "account_id"
+      ],
+      "properties": {
+        "account_id": {
+          "type": "string"
+        },
+        "period": {
+          "type": "string"
+        }
+      }
+    },
+    "list_formulas": {
+      "scope": null,
+      "read_only": true,
+      "required": [],
+      "properties": {}
+    },
+    "get_playbook": {
+      "scope": null,
+      "read_only": true,
+      "required": [],
+      "properties": {}
+    },
+    "connect_account_link": {
+      "scope": "accounts:connect",
+      "read_only": false,
+      "required": [],
+      "properties": {}
+    },
+    "list_browser_patrol": {
+      "scope": "read",
+      "read_only": true,
+      "required": [],
+      "properties": {}
+    },
+    "disable_this_key": {
+      "scope": null,
+      "read_only": false,
+      "required": [],
+      "properties": {}
+    },
+    "get_my_usage": {
+      "scope": null,
+      "read_only": true,
+      "required": [],
+      "properties": {
+        "days": {
+          "type": "integer"
+        },
+        "limit": {
+          "type": "integer"
+        },
+        "cursor": {
+          "type": "string"
+        }
+      }
+    },
+    "get_approval": {
+      "scope": null,
+      "read_only": true,
+      "required": [
+        "id"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        }
+      }
+    },
+    "browser_patrol_command": {
+      "scope": "patrol:browser_command",
+      "read_only": false,
+      "required": [
+        "profile_id",
+        "cid",
+        "type"
+      ],
+      "properties": {
+        "profile_id": {
+          "type": "string"
+        },
+        "cid": {
+          "type": "string"
+        },
+        "type": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      }
+    },
+    "bulk_archive_library": {
+      "scope": "content:write",
+      "read_only": false,
+      "required": [
+        "ids"
+      ],
+      "properties": {
+        "ids": {
+          "type": "array",
+          "items": "string"
+        }
+      }
+    },
+    "bulk_delete_library": {
+      "scope": "content:write",
+      "read_only": false,
+      "required": [
+        "ids"
+      ],
+      "properties": {
+        "ids": {
+          "type": "array",
+          "items": "string"
+        }
+      }
+    },
+    "bulk_queue_library": {
+      "scope": "content:schedule",
+      "read_only": false,
+      "required": [
+        "ids"
+      ],
+      "properties": {
+        "ids": {
+          "type": "array",
+          "items": "string"
+        }
+      }
+    }
+  },
+  "fetched_at": "2026-12-10"
+}
