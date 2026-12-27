@@ -1,8 +1,8 @@
 // Scenario 2: plan 14 (or 30) days.
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { makeCalendar, allocate, spread, bestTimes, openingsFromStats, pillarsFromStats, renderCalendarMarkdown } from '../threads-autopilot/scripts/lib/calendar.mjs'
-import { localIso, tzOffsetMinutes } from '../threads-autopilot/scripts/lib/text.mjs'
+import { makeCalendar, allocate, spread, bestTimes, openingsFromStats, pillarsFromStats, renderCalendarMarkdown } from '../skills/threads-autopilot/scripts/lib/calendar.mjs'
+import { localIso, tzOffsetMinutes } from '../skills/threads-autopilot/scripts/lib/text.mjs'
 
 const pillars = [{ name: '職涯', weight: 1.51 }, { name: '設計觀念', weight: 0.78 }, { name: '工具', weight: 0.54 }]
 

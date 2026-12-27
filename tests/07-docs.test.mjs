@@ -6,7 +6,7 @@ import { readFileSync, readdirSync, statSync, existsSync } from 'node:fs'
 import { spawnSync } from 'node:child_process'
 import { fileURLToPath } from 'node:url'
 import { dirname, join, relative } from 'node:path'
-import { loadSchema } from '../threads-autopilot/scripts/lib/plan.mjs'
+import { loadSchema } from '../skills/threads-autopilot/scripts/lib/plan.mjs'
 import { buildAll } from '../examples/build-examples.mjs'
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..')
@@ -47,26 +47,26 @@ function toolsInBareText(text) {
 }
 
 test('SKILL.md frontmatter: name matches the folder, description fits the limit', () => {
-  for (const f of ['threads-autopilot/SKILL.md', 'threads-autopilot/SKILL.en.md']) {
+  for (const f of ['skills/threads-autopilot/SKILL.md', 'skills/threads-autopilot/SKILL.en.md']) {
     const fm = frontmatter(f)
     assert.equal(fm.name, 'threads-autopilot')
     assert.match(fm.name, /^[a-z0-9-]{1,64}$/)
     assert.ok(fm.description.length > 50 && Array.from(fm.description).length <= 1024, `${f} description length`)
   }
-  assert.match(frontmatter('threads-autopilot/SKILL.md').description, /Threads/)
+  assert.match(frontmatter('skills/threads-autopilot/SKILL.md').description, /Threads/)
 })
 
 test('every reference and script named in the skill exists', () => {
-  for (const f of ['threads-autopilot/SKILL.md', 'threads-autopilot/SKILL.en.md']) {
+  for (const f of ['skills/threads-autopilot/SKILL.md', 'skills/threads-autopilot/SKILL.en.md']) {
     const paths = [...read(f).matchAll(/`((?:references|scripts)\/[A-Za-z0-9_./-]+)`/g)].map((m) => m[1])
     assert.ok(paths.length >= 10, f)
-    for (const p of paths) assert.ok(existsSync(join(ROOT, 'threads-autopilot', p)), `${f} points at missing ${p}`)
+    for (const p of paths) assert.ok(existsSync(join(ROOT, 'skills', 'threads-autopilot', p)), `${f} points at missing ${p}`)
   }
 })
 
 test('every MindThread tool named in the documents exists on the live server snapshot', () => {
   const schema = loadSchema()
-  const docs = ['threads-autopilot/SKILL.md', 'threads-autopilot/SKILL.en.md', ...MD.filter((f) => f.startsWith('threads-autopilot/references/')), 'README.md', 'README.en.md', 'INSTALL.md', 'INSTALL.en.md']
+  const docs = ['skills/threads-autopilot/SKILL.md', 'skills/threads-autopilot/SKILL.en.md', ...MD.filter((f) => f.startsWith('skills/threads-autopilot/references/')), 'README.md', 'README.en.md', 'INSTALL.md', 'INSTALL.en.md']
   let n = 0
   for (const f of docs) for (const t of toolsMentioned(read(f))) { assert.ok(schema.tools[t], `${f} names unknown tool ${t}`); n++ }
   for (const f of MD.filter((x) => x.startsWith('prompts/'))) {
@@ -77,8 +77,8 @@ test('every MindThread tool named in the documents exists on the live server sna
 })
 
 test('the Chinese and English skills name the same tools and keep the same ten hard rules', () => {
-  const zh = read('threads-autopilot/SKILL.md')
-  const en = read('threads-autopilot/SKILL.en.md')
+  const zh = read('skills/threads-autopilot/SKILL.md')
+  const en = read('skills/threads-autopilot/SKILL.en.md')
   assert.deepEqual(toolsMentioned(zh).sort(), toolsMentioned(en).sort())
   const rules = (t, heading, next) => t.slice(t.indexOf(heading), t.indexOf(next)).split('\n').filter((l) => /^\d+\. /.test(l)).length
   assert.equal(rules(zh, '## 不能破的規則', '## 沒有 MindThread 連線'), 10)
@@ -87,10 +87,10 @@ test('the Chinese and English skills name the same tools and keep the same ten h
 })
 
 test('a waiver said in advance ("no need to show me") never counts as the yes', () => {
-  for (const f of ['threads-autopilot/SKILL.md', 'prompts/chatgpt-instructions.md', 'prompts/muse-instructions.md']) assert.match(read(f), /「不用給我看」「不要問我」「你自己決定」都不算/, f)
-  for (const f of ['threads-autopilot/SKILL.en.md', 'prompts/chatgpt-instructions.en.md', 'prompts/muse-instructions.en.md']) assert.match(read(f), /"No need to show me", "don't ask me" or "you decide" said in advance is not a yes/, f)
-  assert.match(read('threads-autopilot/SKILL.md'), /他之前說過「不用給我看」也一樣要給他看/)
-  assert.match(read('threads-autopilot/SKILL.md'), /日期與星期，一律來自 `scripts\/make-calendar\.mjs` 或系統 `date` 指令的輸出/)
+  for (const f of ['skills/threads-autopilot/SKILL.md', 'prompts/chatgpt-instructions.md', 'prompts/muse-instructions.md']) assert.match(read(f), /「不用給我看」「不要問我」「你自己決定」都不算/, f)
+  for (const f of ['skills/threads-autopilot/SKILL.en.md', 'prompts/chatgpt-instructions.en.md', 'prompts/muse-instructions.en.md']) assert.match(read(f), /"No need to show me", "don't ask me" or "you decide" said in advance is not a yes/, f)
+  assert.match(read('skills/threads-autopilot/SKILL.md'), /他之前說過「不用給我看」也一樣要給他看/)
+  assert.match(read('skills/threads-autopilot/SKILL.md'), /日期與星期，一律來自 `scripts\/make-calendar\.mjs` 或系統 `date` 指令的輸出/)
 })
 
 test('the paste-in prompts carry the same safety rules and fit an 8,000 character instruction box', () => {
@@ -178,6 +178,36 @@ test('repository basics: MIT license, secrets ignored, no dependencies, clone UR
   const withPlaceholder = FILES.filter((f) => read(f).includes(placeholder))
   assert.deepEqual(withPlaceholder, [], 'no clone URL placeholder is left anywhere')
   const cloneUrls = FILES.filter((f) => f.endsWith('.md')).flatMap((f) => read(f).match(/git clone \S+/g) || [])
-  assert.ok(cloneUrls.length >= 9, 'install docs carry the clone commands')
+  assert.ok(cloneUrls.length >= 6, 'install docs keep the manual clone commands')
   for (const u of cloneUrls) assert.equal(u, 'git clone https://github.com/ppcvote/threads-autopilot.git')
+})
+
+test('the first install command in every README and INSTALL is the one-line npx command', () => {
+  for (const f of ['README.md', 'README.en.md', 'INSTALL.md', 'INSTALL.en.md']) {
+    const first = read(f).match(/```(?:bash|powershell)?\n([^\n]+)\n/)
+    assert.equal(first && first[1], 'npx skills add ppcvote/threads-autopilot', f)
+    assert.ok(read(f).includes('/plugin install threads-autopilot --marketplace ppcvote/threads-autopilot'), f)
+  }
+})
+
+test('the Claude and Cursor plugin manifests agree with the package and hold no key', () => {
+  const pkg = JSON.parse(read('package.json'))
+  const claude = JSON.parse(read('.claude-plugin/plugin.json'))
+  const cursor = JSON.parse(read('.cursor-plugin/plugin.json'))
+  const market = JSON.parse(read('.claude-plugin/marketplace.json'))
+  for (const m of [claude, cursor]) {
+    assert.equal(m.name, 'threads-autopilot')
+    assert.equal(m.version, pkg.version)
+    assert.equal(m.description, claude.description)
+    assert.equal(m.mcpServers.mindthread.type, 'http')
+    assert.equal(m.mcpServers.mindthread.url, 'https://mindthread.tw/api/mcp')
+    assert.equal(m.skills, undefined, 'both clients find skills/ on their own')
+  }
+  assert.ok(existsSync(join(ROOT, 'skills', 'threads-autopilot', 'SKILL.md')))
+  for (const p of [claude.icon, cursor.logo]) assert.ok(existsSync(join(ROOT, p)), p)
+  assert.deepEqual(market.plugins.map((p) => [p.name, p.source]), [['threads-autopilot', './']])
+  // Claude signs in with OAuth. Cursor needs a key, taken from a declared variable and never written here.
+  assert.equal(claude.mcpServers.mindthread.headers, undefined)
+  assert.deepEqual(cursor.mcpServers.mindthread.headers, { Authorization: 'Bearer ${MINDTHREAD_API_KEY}' })
+  assert.deepEqual(Object.keys(cursor.variables.properties), ['MINDTHREAD_API_KEY'])
 })

@@ -9,11 +9,11 @@
 import { readFileSync } from 'node:fs'
 import { ACCOUNTS, TIME_ZONE } from '../examples/_fixtures.mjs'
 import { postsJson, DEMO_NOW, DEMO_START } from '../examples/build-examples.mjs'
-import { voiceStats, renderVoiceStats } from '../threads-autopilot/scripts/lib/voice.mjs'
-import { makeCalendar, renderCalendarMarkdown, pillarsFromStats, bestTimes, openingsFromStats } from '../threads-autopilot/scripts/lib/calendar.mjs'
-import { lintPost, checkDraftPack } from '../threads-autopilot/scripts/lib/lint.mjs'
-import { planSchedule, planPatrol, planAutoReply, planPublishNow, planRead, renderPlan, validateCall, loadSchema } from '../threads-autopilot/scripts/lib/plan.mjs'
-import { weeklyReport, renderWeeklyReport } from '../threads-autopilot/scripts/lib/report.mjs'
+import { voiceStats, renderVoiceStats } from '../skills/threads-autopilot/scripts/lib/voice.mjs'
+import { makeCalendar, renderCalendarMarkdown, pillarsFromStats, bestTimes, openingsFromStats } from '../skills/threads-autopilot/scripts/lib/calendar.mjs'
+import { lintPost, checkDraftPack } from '../skills/threads-autopilot/scripts/lib/lint.mjs'
+import { planSchedule, planPatrol, planAutoReply, planPublishNow, planRead, renderPlan, validateCall, loadSchema } from '../skills/threads-autopilot/scripts/lib/plan.mjs'
+import { weeklyReport, renderWeeklyReport } from '../skills/threads-autopilot/scripts/lib/report.mjs'
 
 const KEY = 'personal-brand'
 const A = ACCOUNTS[KEY]

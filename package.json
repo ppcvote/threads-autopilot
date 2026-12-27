@@ -1,6 +1,6 @@
 {
   "name": "threads-autopilot",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "description": "Threads Autopilot by MindThread: an agent skill that runs Threads in your own voice through Meta's official Threads API (voice learning, content calendar, drafting, scheduling, replies, weekly report).",
   "license": "MIT",
@@ -11,7 +11,7 @@
     "demo": "node demo/run-demo.mjs",
     "examples": "node examples/build-examples.mjs",
     "prompts": "node prompts/build-muse.mjs",
-    "check-live": "node threads-autopilot/scripts/refresh-tools-schema.mjs --check"
+    "check-live": "node skills/threads-autopilot/scripts/refresh-tools-schema.mjs --check"
   },
   "keywords": ["threads", "threads-api", "agent-skill", "claude-code", "codex", "mcp", "mindthread", "social-media", "scheduler", "autopilot"]
 }

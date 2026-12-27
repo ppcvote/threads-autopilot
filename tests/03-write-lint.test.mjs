@@ -2,7 +2,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
-import { lintPost, checkDraftPack, numbersIn } from '../threads-autopilot/scripts/lib/lint.mjs'
+import { lintPost, checkDraftPack, numbersIn } from '../skills/threads-autopilot/scripts/lib/lint.mjs'
 
 const facts = ['做設計 8 年', '作品集放 3 個案子']
 const codes = (list) => list.map((x) => x.code)

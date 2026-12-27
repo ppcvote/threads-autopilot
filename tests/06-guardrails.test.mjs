@@ -1,8 +1,8 @@
 // Scenario 6: guardrails stop over-posting and unsafe settings.
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { LIMITS, checkSchedule, checkPatrol, checkPublishNow } from '../threads-autopilot/scripts/lib/guard.mjs'
-import { planSchedule, planPublishNow } from '../threads-autopilot/scripts/lib/plan.mjs'
+import { LIMITS, checkSchedule, checkPatrol, checkPublishNow } from '../skills/threads-autopilot/scripts/lib/guard.mjs'
+import { planSchedule, planPublishNow } from '../skills/threads-autopilot/scripts/lib/plan.mjs'
 
 const NOW = '2026-12-10T18:00:00+08:00'
 const ACC = 'acc_1'

@@ -4,48 +4,51 @@
 
 分兩件事：裝 skill（教 AI 怎麼做），接 MindThread（讓它真的能排程與發文）。只做第一件也能用學語氣、日曆、寫文。
 
-需要：Node.js 18.17 以上（Claude Code 與 Codex 跑檢查腳本用）。不用安裝任何套件。
+需要：Node.js 18.17 以上（Claude Code、Codex、Cursor 跑檢查腳本用）。用 `npx skills add` 安裝要 22.20 以上。不用安裝任何套件。
 
 ## 第一件事：裝 skill
 
-### Claude Code
+### Claude Code、Codex、Cursor：一行
 
-macOS、Linux：
+```bash
+npx skills add ppcvote/threads-autopilot
+```
+
+- 預設裝在目前的專案。加 `-g` 就每個專案都能用。
+- 只想裝給其中一個：加 `-a claude-code`、`-a codex` 或 `-a cursor`。
+- 這一行用的是開源的 [skills](https://www.npmjs.com/package/skills) 工具，需要 Node.js 22.20 以上，macOS、Linux、Windows 都一樣。它會送出匿名的安裝統計，不想送就先設環境變數 `DISABLE_TELEMETRY=1`。
+
+裝好後開一個新的對話，說「學我的 Threads 語氣」，它就會用這個 skill。
+
+### Claude Code：改裝外掛
+
+外掛把 skill 與 MindThread 連線一次裝好。需要 Claude Code 2.1.275 以上，在 Claude Code 裡輸入：
+
+```
+/plugin install threads-autopilot --marketplace ppcvote/threads-autopilot
+```
+
+然後輸入 `/mcp`，選 mindthread 登入。裝了外掛就不用再跑上面那行，也不用再跑 `claude mcp add`。
+
+### 不用 npx：手動複製
+
+Claude Code，macOS、Linux：
 
 ```bash
 git clone https://github.com/ppcvote/threads-autopilot.git
 mkdir -p ~/.claude/skills
-cp -r threads-autopilot/threads-autopilot ~/.claude/skills/
+cp -r threads-autopilot/skills/threads-autopilot ~/.claude/skills/
 ```
 
-Windows PowerShell：
+Claude Code，Windows PowerShell：
 
 ```powershell
 git clone https://github.com/ppcvote/threads-autopilot.git
 New-Item -ItemType Directory -Force "$env:USERPROFILE\.claude\skills" | Out-Null
-Copy-Item -Recurse ".\threads-autopilot\threads-autopilot" "$env:USERPROFILE\.claude\skills\threads-autopilot"
+Copy-Item -Recurse ".\threads-autopilot\skills\threads-autopilot" "$env:USERPROFILE\.claude\skills\threads-autopilot"
 ```
 
-只想裝在一個專案裡，就複製到那個專案的 `.claude/skills/`。
-裝好後開一個新的 Claude Code 對話，說「學我的 Threads 語氣」，它就會用這個 skill。
-
-### Codex
-
-macOS、Linux：
-
-```bash
-git clone https://github.com/ppcvote/threads-autopilot.git
-mkdir -p ~/.codex/skills
-cp -r threads-autopilot/threads-autopilot ~/.codex/skills/
-```
-
-Windows PowerShell：
-
-```powershell
-git clone https://github.com/ppcvote/threads-autopilot.git
-New-Item -ItemType Directory -Force "$env:USERPROFILE\.codex\skills" | Out-Null
-Copy-Item -Recurse ".\threads-autopilot\threads-autopilot" "$env:USERPROFILE\.codex\skills\threads-autopilot"
-```
+Codex 把上面的 `.claude` 換成 `.codex`。只想裝在一個專案裡，就複製到那個專案的 `.claude/skills/`。
 
 ### ChatGPT
 
@@ -90,6 +93,23 @@ args = ["-y", "mindthread-mcp"]
 env = { MINDTHREAD_API_KEY = "mt_test_你的金鑰" }
 ```
 
+### Cursor
+
+在 `~/.cursor/mcp.json` 加上：
+
+```json
+{
+  "mcpServers": {
+    "mindthread": {
+      "url": "https://mindthread.tw/api/mcp",
+      "headers": { "Authorization": "Bearer mt_test_你的金鑰" }
+    }
+  }
+}
+```
+
+Cursor 目前只能用金鑰接，還不能用登入的方式。
+
 ### ChatGPT
 
 你的方案有自訂連接器時：設定裡的連接器，新增自訂連接器，網址填 `https://mindthread.tw/api/mcp`，用 MindThread 帳號登入。
@@ -111,8 +131,10 @@ env = { MINDTHREAD_API_KEY = "mt_test_你的金鑰" }
 | 你想要 | 選哪個預設 | 效果 |
 |---|---|---|
 | 先演練，什麼都不會真的發 | 測試金鑰 | 寫入只模擬 |
-| AI 可以排程，立刻發與送回覆要問我 | 標準 | 排在 30 分鐘以後的貼文不用問 |
-| 連排程都先問我 | 保守 | 每一次排程你都會收到確認連結 |
+| 排程、立刻發、送回覆都先問我 | 標準（正式金鑰預設） | 每一次你都會收到確認連結 |
+| AI 可以自己排程，立刻發與送回覆要問我 | 標準，再把排程那一項改成允許 | 排在 30 分鐘以後的貼文不用問 |
+
+排程也先問，是伺服器 1.23.0 起新建金鑰與新連線的預設。更早建的標準金鑰照舊，排程不會問。
 
 不管選哪個，這個 skill 預設都把貼文先放進審核佇列。
 
@@ -130,14 +152,15 @@ env = { MINDTHREAD_API_KEY = "mt_test_你的金鑰" }
 想確認 skill 的工具清單跟 MindThread 線上一致（不需要金鑰）：
 
 ```bash
+git clone https://github.com/ppcvote/threads-autopilot.git
 cd threads-autopilot
 npm run check-live
 ```
 
 ## 更新與移除
 
-- 更新：在 clone 下來的資料夾 `git pull`，刪掉舊的 skill 資料夾，再照上面複製一次。你的語氣檔、日曆、週報放在工作目錄的 `voice/`、`calendar/`、`reports/`，不在 skill 資料夾裡，不會被刪掉。
-- 移除：刪掉 `~/.claude/skills/threads-autopilot`（或 `~/.codex/skills/threads-autopilot`），再執行 `claude mcp remove mindthread`。
+- 更新：用 npx 裝的跑 `npx skills update threads-autopilot`。外掛跑 `claude plugin update threads-autopilot@mindthread`。手動複製的在 clone 下來的資料夾 `git pull`，刪掉舊的 skill 資料夾，再複製一次。你的語氣檔、日曆、週報放在工作目錄的 `voice/`、`calendar/`、`reports/`，不在 skill 資料夾裡，不會被刪掉。
+- 移除：用 npx 裝的跑 `npx skills remove threads-autopilot`，全域安裝的加 `-g`。外掛跑 `claude plugin uninstall threads-autopilot@mindthread`。手動複製的刪掉 `~/.claude/skills/threads-autopilot`（或 `~/.codex/skills/threads-autopilot`）。自己在 Claude Code 加過連線的，再執行 `claude mcp remove mindthread`。在 Cursor 或 Codex 加的連線，到它的設定檔刪掉 mindthread 那一段。
 - 撤銷授權：到 mindthread.tw 的設定頁撤銷金鑰或連線。
 
 ## 常見問題
