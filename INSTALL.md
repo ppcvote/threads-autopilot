@@ -160,7 +160,7 @@ npm run check-live
 ## 更新與移除
 
 - 更新：用 npx 裝的跑 `npx skills update threads-autopilot`。外掛跑 `claude plugin update threads-autopilot@mindthread`。手動複製的在 clone 下來的資料夾 `git pull`，刪掉舊的 skill 資料夾，再複製一次。你的語氣檔、日曆、週報放在工作目錄的 `voice/`、`calendar/`、`reports/`，不在 skill 資料夾裡，不會被刪掉。
-- 移除：用 npx 裝的跑 `npx skills remove threads-autopilot`，全域安裝的加 `-g`。外掛跑 `claude plugin uninstall threads-autopilot@mindthread`。手動複製的刪掉 `~/.claude/skills/threads-autopilot`（或 `~/.codex/skills/threads-autopilot`）。自己加過連線的，再執行 `claude mcp remove mindthread`。
+- 移除：用 npx 裝的跑 `npx skills remove threads-autopilot`，全域安裝的加 `-g`。外掛跑 `claude plugin uninstall threads-autopilot@mindthread`。手動複製的刪掉 `~/.claude/skills/threads-autopilot`（或 `~/.codex/skills/threads-autopilot`）。自己在 Claude Code 加過連線的，再執行 `claude mcp remove mindthread`。在 Cursor 或 Codex 加的連線，到它的設定檔刪掉 mindthread 那一段。
 - 撤銷授權：到 mindthread.tw 的設定頁撤銷金鑰或連線。
 
 ## 常見問題

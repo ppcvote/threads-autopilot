@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.2.0（未發布）
+## 0.2.0（2026-12-28）
 
 - 一行安裝：`npx skills add ppcvote/threads-autopilot`，Claude Code、Codex、Cursor 都用這行。手動複製的步驟移到 INSTALL。
 - Claude Code 外掛：`/plugin install threads-autopilot --marketplace ppcvote/threads-autopilot`，skill 與 MindThread 連線一次裝好。

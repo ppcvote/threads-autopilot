@@ -163,7 +163,7 @@ npm run check-live
 ## Update and remove
 
 - Update: with npx, run `npx skills update threads-autopilot`. With the plugin, run `claude plugin update threads-autopilot@mindthread`. If you copied by hand, run `git pull` in the cloned folder, delete the old skill folder, then repeat the copy steps, including the `SKILL.en.md` line. Your voice profiles, calendars and reports live in `voice/`, `calendar/` and `reports/` in your working directory, not in the skill folder, so they are not touched.
-- Remove: with npx, run `npx skills remove threads-autopilot`, adding `-g` for a global install. With the plugin, run `claude plugin uninstall threads-autopilot@mindthread`. If you copied by hand, delete `~/.claude/skills/threads-autopilot` (or `~/.codex/skills/threads-autopilot`). If you added the connection yourself, also run `claude mcp remove mindthread`.
+- Remove: with npx, run `npx skills remove threads-autopilot`, adding `-g` for a global install. With the plugin, run `claude plugin uninstall threads-autopilot@mindthread`. If you copied by hand, delete `~/.claude/skills/threads-autopilot` (or `~/.codex/skills/threads-autopilot`). If you added the connection in Claude Code yourself, also run `claude mcp remove mindthread`. For a connection added in Cursor or Codex, delete the mindthread entry from its config file.
 - Revoke access: revoke the key or the connection in Settings on mindthread.tw.
 
 ## Troubleshooting

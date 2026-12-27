@@ -20,19 +20,17 @@ export const DEMO_START = '2026-12-11'
 const BANNER = '> 這是虛構示範。人物、店家、貼文與數字都不是真的。\n\n'
 
 const SETUP = {
-  'personal-brand': { density: 'standard', key: { kind: 'live', scopes: preset('standard') }, currentScheduleTimes: '09:00,12:30' },
+  'personal-brand': { density: 'standard', key: { kind: 'live', scopes: standardScopes() }, currentScheduleTimes: '09:00,12:30' },
   'small-shop': { density: 'light', key: null, currentScheduleTimes: undefined },
-  'professional-service': { density: 'standard', key: { kind: 'live', scopes: preset('conservative') }, currentScheduleTimes: '08:30,21:00' },
+  'professional-service': { density: 'standard', key: { kind: 'live', scopes: standardScopes() }, currentScheduleTimes: '08:30,21:00' },
 }
 
-function preset(name) {
-  const s = {
-    read: 'allow', 'content:write': 'allow', 'content:schedule': 'allow', 'content:publish_now': 'ask',
+function standardScopes() {
+  return {
+    read: 'allow', 'content:write': 'allow', 'content:schedule': 'ask', 'content:publish_now': 'ask',
     'patrol:reply_send': 'ask', 'patrol:cloud_enable': 'ask', 'patrol:browser_command': 'ask',
     'accounts:connect': 'ask', 'accounts:guardrails': 'ask', 'webhooks:write': 'allow',
   }
-  if (name === 'conservative') s['content:schedule'] = 'ask'
-  return s
 }
 
 export function postsJson(key) {
@@ -105,7 +103,7 @@ export function buildAll() {
         out += '# 乾跑：沒有 MindThread 連線時的降級\n\n```\n' + renderPlan(planSchedule({ ...common, hasKey: false })) + '```\n\n'
         out += '# 乾跑：沒有連線時想開海巡\n\n```\n' + renderPlan(planPatrol({ hasKey: false, account_id: a.account_id, keywords: ['手沖咖啡', '咖啡豆'] })) + '```\n'
       } else {
-        out += '# 乾跑：直接排程（保守金鑰，排程也先問你）\n\n```\n' + renderPlan(planSchedule({ ...common, hasKey: true, mode: 'direct', key: setup.key })) + '```\n\n'
+        out += '# 乾跑：直接排程（標準金鑰，排程也先問你）\n\n```\n' + renderPlan(planSchedule({ ...common, hasKey: true, mode: 'direct', key: setup.key })) + '```\n\n'
         out += '# 乾跑：一句話開海巡（OAuth 連線）\n\n```\n' + renderPlan(planPatrol({ hasKey: true, connection: 'oauth', account_id: a.account_id, accounts: [a.account_id], keywords: ['記帳', '創業 報稅', '#開公司'], daily_cap: 10, plan: a.plan, key: setup.key })) + '```\n\n'
         out += '# 乾跑：開自動回覆\n\n```\n' + renderPlan(planAutoReply({ hasKey: true, account_id: a.account_id, accounts: [a.account_id], enable: true, key: setup.key })) + '```\n'
       }
