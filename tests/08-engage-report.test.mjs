@@ -2,8 +2,8 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
-import { planPatrol, planAutoReply, validateCall, renderPlan } from '../threads-autopilot/scripts/lib/plan.mjs'
-import { weeklyReport, renderWeeklyReport } from '../threads-autopilot/scripts/lib/report.mjs'
+import { planPatrol, planAutoReply, validateCall, renderPlan } from '../skills/threads-autopilot/scripts/lib/plan.mjs'
+import { weeklyReport, renderWeeklyReport } from '../skills/threads-autopilot/scripts/lib/report.mjs'
 
 const ACC = 'acc_1'
 const base = { hasKey: true, account_id: ACC, accounts: [ACC], keywords: ['手沖咖啡', '咖啡豆', '#咖啡'], plan: 'trial' }

@@ -19,7 +19,7 @@ before(() => {
   home = mkdtempSync(join(tmpdir(), 'ta-install-'))
   skill = join(home, '.claude', 'skills', 'threads-autopilot')
   work = join(home, 'work')
-  cpSync(join(REPO, 'threads-autopilot'), skill, { recursive: true })
+  cpSync(join(REPO, 'skills', 'threads-autopilot'), skill, { recursive: true })
   cpSync(join(REPO, 'examples', 'personal-brand', 'posts.json'), join(work, 'posts.json'), { recursive: true })
   cpSync(join(REPO, 'examples', 'personal-brand', 'topics.json'), join(work, 'topics.json'))
   cpSync(join(REPO, 'examples', 'personal-brand', 'facts.json'), join(work, 'facts.json'))

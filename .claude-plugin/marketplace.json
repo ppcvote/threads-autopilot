@@ -1,0 +1,15 @@
+{
+  "name": "mindthread",
+  "description": "Threads Autopilot by MindThread.",
+  "owner": {
+    "name": "MindThread",
+    "url": "https://mindthread.tw"
+  },
+  "plugins": [
+    {
+      "name": "threads-autopilot",
+      "source": "./",
+      "description": "Run a Threads account in the owner's own voice, through Meta's official Threads API."
+    }
+  ]
+}

@@ -2,8 +2,8 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
-import { voiceStats, normalizePosts, renderVoiceStats } from '../threads-autopilot/scripts/lib/voice.mjs'
-import { openingType, features, charLen } from '../threads-autopilot/scripts/lib/text.mjs'
+import { voiceStats, normalizePosts, renderVoiceStats } from '../skills/threads-autopilot/scripts/lib/voice.mjs'
+import { openingType, features, charLen } from '../skills/threads-autopilot/scripts/lib/text.mjs'
 
 const load = (name) => JSON.parse(readFileSync(new URL(`../examples/${name}/posts.json`, import.meta.url), 'utf8'))
 const topics = (name) => JSON.parse(readFileSync(new URL(`../examples/${name}/topics.json`, import.meta.url), 'utf8'))

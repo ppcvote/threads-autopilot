@@ -1,0 +1,33 @@
+{
+  "name": "threads-autopilot",
+  "displayName": "Threads Autopilot",
+  "version": "0.2.0",
+  "description": "Run a Threads account in the owner's own voice: voice learning, a 14 or 30 day content calendar, drafting, scheduling, replies and a weekly report. Posts go out through Meta's official Threads API via the MindThread MCP server, and wait for your approval by default.",
+  "author": {
+    "name": "MindThread"
+  },
+  "homepage": "https://github.com/ppcvote/threads-autopilot",
+  "repository": "https://github.com/ppcvote/threads-autopilot",
+  "license": "MIT",
+  "logo": "assets/logo.png",
+  "keywords": ["threads", "threads-api", "social-media", "scheduler", "content-calendar", "mcp"],
+  "mcpServers": {
+    "mindthread": {
+      "type": "http",
+      "url": "https://mindthread.tw/api/mcp",
+      "headers": {
+        "Authorization": "Bearer ${MINDTHREAD_API_KEY}"
+      }
+    }
+  },
+  "variables": {
+    "type": "object",
+    "properties": {
+      "MINDTHREAD_API_KEY": {
+        "type": "string",
+        "title": "MindThread API key",
+        "description": "Create one on mindthread.tw under Settings, API keys. Start with a test key (mt_test_...): writes are simulated and nothing reaches Threads. Without a key, voice learning, calendars and drafting still work."
+      }
+    }
+  }
+}

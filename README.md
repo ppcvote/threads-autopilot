@@ -8,7 +8,7 @@
 
 ## 它做什麼
 
-一個給 Claude Code、Codex、ChatGPT、Muse 用的 skill。六個模式：
+一個給 Claude Code、Codex、Cursor、ChatGPT、Muse 用的 skill。六個模式：
 
 | 模式 | 你說 | 它做 |
 |---|---|---|
@@ -40,15 +40,19 @@
 
 照實說：官方 API 的帳號一樣可能被 Meta 限制或要求驗證，我們不宣稱零風險。也沒有人能保證觸及，Meta 自己都寫明不能承諾。
 
-## 三步上手（Claude Code）
+## 安裝
+
+一行裝好 skill（Claude Code、Codex、Cursor 都用這行）：
 
 ```bash
-# 1. 裝 skill
-git clone https://github.com/ppcvote/threads-autopilot.git
-mkdir -p ~/.claude/skills
-cp -r threads-autopilot/threads-autopilot ~/.claude/skills/
+npx skills add ppcvote/threads-autopilot
+```
 
-# 2. 接上 MindThread（跳過這步也能用學語氣、日曆、寫文）
+預設裝在目前的專案，加 `-g` 就每個專案都能用。需要 Node.js 22.20 以上。
+
+要真的排程與發文，再接上 MindThread。跳過這步也能用學語氣、日曆、寫文。Claude Code 的接法：
+
+```bash
 claude mcp add --transport http mindthread https://mindthread.tw/api/mcp
 ```
 
@@ -58,7 +62,13 @@ claude mcp add --transport http mindthread https://mindthread.tw/api/mcp
 學我的 Threads 語氣，然後排 14 天的內容，寫好前三篇給我看。
 ```
 
-Codex、ChatGPT、Muse、Windows 的裝法見 [INSTALL.md](INSTALL.md)。
+Claude Code 也可以改裝外掛，skill 與 MindThread 連線一次裝好，上面兩步都不用做（需要 Claude Code 2.1.275 以上，裝好一樣用 `/mcp` 登入）：
+
+```
+/plugin install threads-autopilot --marketplace ppcvote/threads-autopilot
+```
+
+Codex、Cursor、ChatGPT、Muse 怎麼接 MindThread，以及不用 npx 的手動裝法，見 [INSTALL.md](INSTALL.md)。
 
 ## 先看它會做什麼
 
@@ -78,7 +88,7 @@ Codex、ChatGPT、Muse、Windows 的裝法見 [INSTALL.md](INSTALL.md)。
 - 金鑰的每項權限可以設成「允許、先問我、拒絕」。設成先問我時，AI 只會拿到一個確認連結交給你，它不能替自己核准。
 - 說「全部停下」會永久停用這把金鑰。
 
-每個數字的出處在 [guardrails.md](threads-autopilot/references/guardrails.md)。Threads 的規則整理在 [threads-rules.md](threads-autopilot/references/threads-rules.md)，官方說的、數據看到的、我們的建議分開標。
+每個數字的出處在 [guardrails.md](skills/threads-autopilot/references/guardrails.md)。Threads 的規則整理在 [threads-rules.md](skills/threads-autopilot/references/threads-rules.md)，官方說的、數據看到的、我們的建議分開標。
 
 ## 乾跑
 
@@ -93,7 +103,7 @@ npm run demo      # 六個模式的乾跑
 npm run check-live  # 把工具快照跟 MindThread 線上的工具清單比對（需要網路，不需要金鑰）
 ```
 
-需要 Node.js 18.17 以上。沒有任何相依套件。
+需要 Node.js 18.17 以上。沒有任何相依套件。用 `npx skills add` 安裝那一步要 Node.js 22.20 以上。
 
 ## 限制
 

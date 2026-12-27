@@ -8,7 +8,7 @@ No browser clicking on your behalf, no password, just the official authorization
 
 ## What it does
 
-A skill for Claude Code, Codex, ChatGPT and Muse with six modes:
+A skill for Claude Code, Codex, Cursor, ChatGPT and Muse with six modes:
 
 | Mode | You say | It does |
 |---|---|---|
@@ -40,16 +40,20 @@ The other common approach has an AI drive the browser you are signed in to and c
 
 To be plain: accounts on the official API can still be restricted or asked to verify by Meta, and we make no zero-risk claim. Nobody can promise reach either. Meta itself says so.
 
-## Three steps (Claude Code)
+## Install
+
+One line installs the skill, for Claude Code, Codex and Cursor alike:
 
 ```bash
-# 1. install the skill
-git clone https://github.com/ppcvote/threads-autopilot.git
-mkdir -p ~/.claude/skills
-cp -r threads-autopilot/threads-autopilot ~/.claude/skills/
-cp ~/.claude/skills/threads-autopilot/SKILL.en.md ~/.claude/skills/threads-autopilot/SKILL.md
+npx skills add ppcvote/threads-autopilot
+```
 
-# 2. connect MindThread (skip it and voice, calendar and drafting still work)
+It installs into the current project. Add `-g` to have it in every project. This step needs Node.js 22.20 or newer.
+The main skill file is in Traditional Chinese and points English users to `SKILL.en.md`, which is installed next to it.
+
+To really schedule and publish, connect MindThread as well. Skip it and voice, calendar and drafting still work. In Claude Code:
+
+```bash
 claude mcp add --transport http mindthread https://mindthread.tw/api/mcp
 ```
 
@@ -59,7 +63,13 @@ Then type `/mcp` in Claude Code to sign in with your MindThread account and say:
 Learn my Threads voice, plan 14 days of content and show me the first three posts.
 ```
 
-Codex, ChatGPT, Muse and Windows are covered in [INSTALL.en.md](INSTALL.en.md).
+Claude Code can also install it as a plugin, which brings the skill and the MindThread connection together and replaces both steps above (Claude Code 2.1.275 or newer, sign in with `/mcp` afterwards):
+
+```
+/plugin install threads-autopilot --marketplace ppcvote/threads-autopilot
+```
+
+[INSTALL.en.md](INSTALL.en.md) covers connecting MindThread in Codex, Cursor, ChatGPT and Muse, and installing by hand without npx.
 
 ## See what it does first
 
@@ -79,7 +89,7 @@ The examples are in Traditional Chinese. Every person, shop, post and number in 
 - Every key permission can be allow, ask or deny. With ask, the AI only receives a confirmation link to hand to you. It cannot approve for itself.
 - Say "stop everything" and the key is disabled for good.
 
-The source of every number is in [guardrails.md](threads-autopilot/references/guardrails.md). The Threads rules are in [threads-rules.md](threads-autopilot/references/threads-rules.md), with official statements, platform data and our own advice marked apart. Both files are in Traditional Chinese.
+The source of every number is in [guardrails.md](skills/threads-autopilot/references/guardrails.md). The Threads rules are in [threads-rules.md](skills/threads-autopilot/references/threads-rules.md), with official statements, platform data and our own advice marked apart. Both files are in Traditional Chinese.
 
 ## Dry run
 
@@ -94,7 +104,7 @@ npm run demo        # dry run of all six modes
 npm run check-live  # compare the tool snapshot with MindThread's live tool list (network, no key)
 ```
 
-Needs Node.js 18.17 or newer. No dependencies.
+Needs Node.js 18.17 or newer. No dependencies. Installing with `npx skills add` needs Node.js 22.20 or newer.
 
 ## Limits
 

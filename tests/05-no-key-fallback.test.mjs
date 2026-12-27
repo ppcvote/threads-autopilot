@@ -6,10 +6,10 @@ import { writeFileSync, mkdtempSync, readFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { planSchedule, planPatrol, planAutoReply, planPublishNow, planRead, renderPlan } from '../threads-autopilot/scripts/lib/plan.mjs'
-import { voiceStats } from '../threads-autopilot/scripts/lib/voice.mjs'
-import { makeCalendar } from '../threads-autopilot/scripts/lib/calendar.mjs'
-import { lintPost } from '../threads-autopilot/scripts/lib/lint.mjs'
+import { planSchedule, planPatrol, planAutoReply, planPublishNow, planRead, renderPlan } from '../skills/threads-autopilot/scripts/lib/plan.mjs'
+import { voiceStats } from '../skills/threads-autopilot/scripts/lib/voice.mjs'
+import { makeCalendar } from '../skills/threads-autopilot/scripts/lib/calendar.mjs'
+import { lintPost } from '../skills/threads-autopilot/scripts/lib/lint.mjs'
 
 const drafts = [
   { text: '今天有位客人帶了一個缺角的馬克杯來。', publish_at: '2026-12-12T20:00:00+08:00' },
@@ -74,7 +74,7 @@ test('the command line entry point prints the checklist and exits 0', () => {
   const dir = mkdtempSync(join(tmpdir(), 'ta-nokey-'))
   const file = join(dir, 'request.json')
   writeFileSync(file, JSON.stringify({ hasKey: false, drafts }))
-  const script = fileURLToPath(new URL('../threads-autopilot/scripts/plan-schedule.mjs', import.meta.url))
+  const script = fileURLToPath(new URL('../skills/threads-autopilot/scripts/plan-schedule.mjs', import.meta.url))
   const r = spawnSync(process.execPath, [script, file], { encoding: 'utf8' })
   assert.equal(r.status, 0, r.stderr)
   assert.match(r.stdout, /手動發文清單（沒有 MindThread 連線）/)
@@ -83,7 +83,7 @@ test('the command line entry point prints the checklist and exits 0', () => {
 })
 
 test('no file in the repository contains something that looks like a real key', () => {
-  const files = ['README.md', 'README.en.md', 'INSTALL.md', 'INSTALL.en.md', 'threads-autopilot/SKILL.md', 'threads-autopilot/SKILL.en.md', 'threads-autopilot/references/mcp-tools.md', 'prompts/chatgpt-instructions.md', 'prompts/muse-instructions.md']
+  const files = ['README.md', 'README.en.md', 'INSTALL.md', 'INSTALL.en.md', 'skills/threads-autopilot/SKILL.md', 'skills/threads-autopilot/SKILL.en.md', 'skills/threads-autopilot/references/mcp-tools.md', 'prompts/chatgpt-instructions.md', 'prompts/muse-instructions.md']
   for (const f of files) {
     const t = readFileSync(new URL(`../${f}`, import.meta.url), 'utf8')
     assert.doesNotMatch(t, /mt_(live|test)_[A-Za-z0-9]{16,}/, f)

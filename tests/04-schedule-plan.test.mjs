@@ -2,7 +2,7 @@
 // Every planned call is validated against the snapshot of MindThread's live tool list.
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { planSchedule, planPublishNow, planRead, validateCall, loadSchema, idempotencyKey, renderPlan } from '../threads-autopilot/scripts/lib/plan.mjs'
+import { planSchedule, planPublishNow, planRead, validateCall, loadSchema, idempotencyKey, renderPlan } from '../skills/threads-autopilot/scripts/lib/plan.mjs'
 
 const NOW = '2026-12-10T18:00:00+08:00'
 const ACC = 'acc_1'

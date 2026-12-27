@@ -4,52 +4,54 @@
 
 There are two parts: install the skill (it teaches the AI what to do) and connect MindThread (it lets the AI really schedule and publish). With only the first part, voice learning, calendars and drafting already work.
 
-You need Node.js 18.17 or newer (Claude Code and Codex use it to run the check scripts). There are no packages to install.
+You need Node.js 18.17 or newer (Claude Code, Codex and Cursor use it to run the check scripts). Installing with `npx skills add` needs 22.20 or newer. There are no packages to install.
 
 ## Part one: install the skill
 
-### Claude Code
+### Claude Code, Codex and Cursor: one line
 
-macOS and Linux:
+```bash
+npx skills add ppcvote/threads-autopilot
+```
+
+- It installs into the current project. Add `-g` to have it in every project.
+- For just one of them, add `-a claude-code`, `-a codex` or `-a cursor`.
+- This uses the open source [skills](https://www.npmjs.com/package/skills) tool. It needs Node.js 22.20 or newer and is the same on macOS, Linux and Windows. The tool sends anonymous install statistics. Set the environment variable `DISABLE_TELEMETRY=1` first if you do not want that.
+- The main skill file is in Traditional Chinese and points English users to `SKILL.en.md`, which is installed next to it.
+
+Open a new conversation and say "learn my Threads voice".
+
+### Claude Code: as a plugin instead
+
+The plugin installs the skill and the MindThread connection together. It needs Claude Code 2.1.275 or newer. Type this in Claude Code:
+
+```
+/plugin install threads-autopilot --marketplace ppcvote/threads-autopilot
+```
+
+Then type `/mcp`, pick mindthread and sign in. With the plugin you need neither the line above nor `claude mcp add`.
+
+### Without npx: copy by hand
+
+Claude Code on macOS and Linux:
 
 ```bash
 git clone https://github.com/ppcvote/threads-autopilot.git
 mkdir -p ~/.claude/skills
-cp -r threads-autopilot/threads-autopilot ~/.claude/skills/
+cp -r threads-autopilot/skills/threads-autopilot ~/.claude/skills/
 cp ~/.claude/skills/threads-autopilot/SKILL.en.md ~/.claude/skills/threads-autopilot/SKILL.md
 ```
 
-Windows PowerShell:
+Claude Code on Windows PowerShell:
 
 ```powershell
 git clone https://github.com/ppcvote/threads-autopilot.git
 New-Item -ItemType Directory -Force "$env:USERPROFILE\.claude\skills" | Out-Null
-Copy-Item -Recurse ".\threads-autopilot\threads-autopilot" "$env:USERPROFILE\.claude\skills\threads-autopilot"
+Copy-Item -Recurse ".\threads-autopilot\skills\threads-autopilot" "$env:USERPROFILE\.claude\skills\threads-autopilot"
 Copy-Item -Force "$env:USERPROFILE\.claude\skills\threads-autopilot\SKILL.en.md" "$env:USERPROFILE\.claude\skills\threads-autopilot\SKILL.md"
 ```
 
-The last line swaps in the English edition of the skill. For one project only, copy the folder into that project's `.claude/skills/`.
-Open a new Claude Code conversation and say "learn my Threads voice".
-
-### Codex
-
-macOS and Linux:
-
-```bash
-git clone https://github.com/ppcvote/threads-autopilot.git
-mkdir -p ~/.codex/skills
-cp -r threads-autopilot/threads-autopilot ~/.codex/skills/
-cp ~/.codex/skills/threads-autopilot/SKILL.en.md ~/.codex/skills/threads-autopilot/SKILL.md
-```
-
-Windows PowerShell:
-
-```powershell
-git clone https://github.com/ppcvote/threads-autopilot.git
-New-Item -ItemType Directory -Force "$env:USERPROFILE\.codex\skills" | Out-Null
-Copy-Item -Recurse ".\threads-autopilot\threads-autopilot" "$env:USERPROFILE\.codex\skills\threads-autopilot"
-Copy-Item -Force "$env:USERPROFILE\.codex\skills\threads-autopilot\SKILL.en.md" "$env:USERPROFILE\.codex\skills\threads-autopilot\SKILL.md"
-```
+The last line swaps in the English edition of the skill. For Codex, replace `.claude` with `.codex`. For one project only, copy the folder into that project's `.claude/skills/`.
 
 ### ChatGPT
 
@@ -94,6 +96,23 @@ args = ["-y", "mindthread-mcp"]
 env = { MINDTHREAD_API_KEY = "mt_test_your_key" }
 ```
 
+### Cursor
+
+Add this to `~/.cursor/mcp.json`:
+
+```json
+{
+  "mcpServers": {
+    "mindthread": {
+      "url": "https://mindthread.tw/api/mcp",
+      "headers": { "Authorization": "Bearer mt_test_your_key" }
+    }
+  }
+}
+```
+
+Cursor connects with a key for now. Signing in is not supported there yet.
+
 ### ChatGPT
 
 On plans with custom connectors: open connectors in settings, add a custom connector with the URL `https://mindthread.tw/api/mcp` and sign in with your MindThread account.
@@ -115,8 +134,10 @@ Under Settings, API keys on mindthread.tw, every permission is allow, ask or den
 | You want | Preset | Effect |
 |---|---|---|
 | A rehearsal where nothing is really posted | Test key | Writes are simulated |
-| The AI may schedule, but asks before publishing now or sending replies | Standard | Posts scheduled 30 minutes or more ahead are not asked about |
-| Ask me even for scheduling | Conservative | Every scheduling request sends you a confirmation link |
+| Ask me before scheduling, publishing now or sending replies | Standard (the default for live keys) | You get a confirmation link every time |
+| The AI may schedule, but asks before publishing now or sending replies | Standard, with scheduling changed to allow | Posts scheduled 30 minutes or more ahead are not asked about |
+
+Asking before scheduling is the default for keys and connections made since server 1.23.0. Older standard keys keep their setting and schedule without asking.
 
 Whatever you choose, this skill puts posts into the review queue by default.
 
@@ -134,14 +155,15 @@ Before MindThread is connected, it should say there is no connection, not make u
 To confirm the skill's tool snapshot matches MindThread's live server (no key needed):
 
 ```bash
+git clone https://github.com/ppcvote/threads-autopilot.git
 cd threads-autopilot
 npm run check-live
 ```
 
 ## Update and remove
 
-- Update: run `git pull` in the cloned folder, delete the old skill folder, then repeat the copy steps above, including the `SKILL.en.md` line. Your voice profiles, calendars and reports live in `voice/`, `calendar/` and `reports/` in your working directory, not in the skill folder, so they are not touched.
-- Remove: delete `~/.claude/skills/threads-autopilot` (or `~/.codex/skills/threads-autopilot`), then run `claude mcp remove mindthread`.
+- Update: with npx, run `npx skills update threads-autopilot`. With the plugin, run `claude plugin update threads-autopilot@mindthread`. If you copied by hand, run `git pull` in the cloned folder, delete the old skill folder, then repeat the copy steps, including the `SKILL.en.md` line. Your voice profiles, calendars and reports live in `voice/`, `calendar/` and `reports/` in your working directory, not in the skill folder, so they are not touched.
+- Remove: with npx, run `npx skills remove threads-autopilot`, adding `-g` for a global install. With the plugin, run `claude plugin uninstall threads-autopilot@mindthread`. If you copied by hand, delete `~/.claude/skills/threads-autopilot` (or `~/.codex/skills/threads-autopilot`). If you added the connection yourself, also run `claude mcp remove mindthread`.
 - Revoke access: revoke the key or the connection in Settings on mindthread.tw.
 
 ## Troubleshooting
